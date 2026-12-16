@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Sää</title>
 <meta name="description" content="Mainokseton sääsivu Ilmatieteen laitoksen avoimella datalla.">
-<meta name="theme-color" content="#cfe2f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1826" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ddeeff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2146" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sää">
@@ -17,48 +17,80 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root {
-  --bg: #eef3f6; --surface: #ffffff; --ink: #12263a; --muted: #4a6075; --line: #d3dee7;
-  --accent: #1f5f8b; --sky-day: #cfe2f0; --sky-night: #1d3352; --on-night: #eaf2f8; --on-night-muted: #b5c9da;
-  --c-temp: #c2571a; --c-cold: #3559c7; --c-rain: #1f6fc4; --c-wind: #0c8a70; --night: rgba(29,51,82,.055);
-  --p-water: #2a52be; --p-snow: #1aa0b8; --p-snowfill: #d5f1f8; --p-ice: #a8235f;
-  --sun: #eda21c; --moon: #8ea2c0; --cloud: #c3d0dc; --cloud-line: #7b8fa3; --flake: #3f87b8;
-  --snow: #ffffff; --snow-line: #8fb0c9; --ground: #7d8a80; --post: #e2641d;
-  --warn-bg: #fdefc9; --warn-ink: #4d3800;
+  --ink: #10233f; --muted: #40577a; --line: rgba(30,60,110,.14); --accent: #1f5fb0;
+  --glass: rgba(255,255,255,.62); --glass-strong: rgba(255,255,255,.9); --edge: rgba(255,255,255,.95);
+  --shadow: 0 10px 30px rgba(52,84,150,.13); --halo: #f8faff;
+  --c-temp: #d9580f; --c-rain: #2f6fe4; --c-cold: #2f63d8; --c-wind: #08806c; --night: rgba(60,80,160,.045);
+  --p-water: #2f6fe4; --p-snow: #1f8fbd; --p-snowfill: #c9efff; --p-ice: #b72a66;
+  --sun: #f0a11c; --moon: #7f93bd; --cloud: #d3deec; --cloud-line: #7089a8; --flake: #2f83bb;
+  --snow: #ffffff; --snow-line: #86abc9; --ground: #7d8a80; --post: #e2641d;
+  --warn-bg: rgba(255,233,170,.82); --warn-ink: #4d3800;
+  --sky: linear-gradient(175deg,#ddeeff 0%,#f3f9ff 38%,#faf7ff 70%,#fff5ec 100%);
+  --blob1: rgba(255,255,255,.9); --blob2: rgba(138,120,246,.17); --blob3: rgba(64,205,196,.17); --blob4: rgba(255,160,110,.22);
   color-scheme: light dark;
 }
+:root[data-sky="twilight"] { --sky: linear-gradient(175deg,#e2e9ff 0%,#f3f1ff 35%,#fdf1f7 68%,#fff1e4 100%); }
+:root[data-sky="night"] { --sky: linear-gradient(175deg,#e3e9fc 0%,#f1f2fd 40%,#f7f5ff 72%,#faf7ff 100%); --blob4: rgba(190,130,250,.16); }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c1826; --surface: #132334; --ink: #e8f0f6; --muted: #a3b7c9; --line: #2a4058;
-    --accent: #84bde8; --sky-day: #23476a; --sky-night: #112540;
-    --c-temp: #e0772f; --c-cold: #6c8ce8; --c-rain: #4b9be8; --c-wind: #17a98a; --night: rgba(0,0,0,.22);
-    --p-water: #4f6fd6; --p-snow: #1caac6; --p-snowfill: #cdeef6; --p-ice: #d95a8c;
-    --sun: #f3b23c; --moon: #c3d2ea; --cloud: #5b7189; --cloud-line: #9db2c8; --flake: #a9d6f5;
-    --snow: #dbe9f4; --snow-line: #9fc0da; --ground: #56665b; --post: #f07a30;
-    --warn-bg: #43360d; --warn-ink: #ffe9a8;
+    --ink: #eef4ff; --muted: #b3c4e2; --line: rgba(255,255,255,.12); --accent: #93c5fd;
+    --glass: rgba(14,28,56,.46); --glass-strong: rgba(20,36,70,.78); --edge: rgba(255,255,255,.16);
+    --shadow: 0 14px 40px rgba(0,0,0,.42); --halo: #132448;
+    --c-temp: #ff9a52; --c-rain: #6ea6ff; --c-cold: #7aa8ff; --c-wind: #35d0ac; --night: rgba(0,0,0,.20);
+    --p-water: #5b95ff; --p-snow: #7fd3f5; --p-snowfill: #e6f8ff; --p-ice: #ff6f9f;
+    --sun: #ffc04d; --moon: #d3ddf5; --cloud: #6b83a8; --cloud-line: #b3c6e4; --flake: #bfe6ff;
+    --snow: #e3f0fb; --snow-line: #9fc0da; --ground: #56665b; --post: #f07a30;
+    --warn-bg: rgba(90,70,10,.82); --warn-ink: #ffe9a8;
+    --sky: linear-gradient(175deg,#123a66 0%,#1f4f7d 45%,#2a4a70 75%,#3a3b63 100%);
+    --blob1: rgba(120,190,255,.28); --blob2: rgba(139,92,246,.38); --blob3: rgba(45,212,191,.30); --blob4: rgba(255,140,100,.22);
   }
+  :root[data-sky="twilight"] { --sky: linear-gradient(175deg,#141f4a 0%,#33306a 40%,#6a3f6e 72%,#8a4f57 100%); }
+  :root[data-sky="night"] { --sky: linear-gradient(175deg,#050b1c 0%,#0e2146 45%,#182a55 70%,#201a45 100%); --blob4: rgba(190,110,250,.22); }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--halo); }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; color: var(--ink);
   font: 16px/1.45 "Avenir Next", Avenir, "Segoe UI", Roboto, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
+/* taivas, jonka läpi lasipinnat näkyvät */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(70% 34% at 12% 6%, var(--blob1), transparent 70%),
+    radial-gradient(75% 38% at 100% 30%, var(--blob2), transparent 70%),
+    radial-gradient(85% 40% at 0% 68%, var(--blob3), transparent 70%),
+    radial-gradient(90% 42% at 90% 100%, var(--blob4), transparent 70%),
+    var(--sky);
+}
+/* sataa juuri nyt: hiutaleet tai pisarat koko näkymän yli */
+#fx { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+#fx i { position: absolute; top: -16px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(90,130,200,.7); opacity: .8; animation: fall linear infinite; }
+#fx.water i { width: 1.500px; height: 14px; border-radius: 1px; background: var(--p-water); box-shadow: none; opacity: .4; }
+#fx.sleet i:nth-child(odd) { width: 1.500px; height: 11px; border-radius: 1px; background: var(--p-water); box-shadow: none; opacity: .45; }
+@keyframes fall { to { transform: translate3d(24px, 110vh, 0); } }
+@media (prefers-reduced-motion: reduce) { #fx { display: none; } }
+
 .wrap { max-width: 640px; margin: 0 auto; }
 button, input { font: inherit; color: inherit; }
 button {
-  min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px;
-  background: var(--surface); cursor: pointer;
+  min-height: 44px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 14px;
+  background: var(--glass); cursor: pointer;
 }
 button:disabled { opacity: .6; cursor: default; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 h2 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; }
 a { color: var(--accent); }
 
-.sky { background: var(--sky-day); padding: calc(6px + env(safe-area-inset-top)) 0 8px; }
-.sky.night { background: var(--sky-night); color: var(--on-night); --muted: var(--on-night-muted); --cloud: #7e93ad; --cloud-line: #dce8f2; --flake: #c4e4fb; --moon: #d9e4f7; }
-.sky.night button { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.08); }
+/* lasi: sumennettu, läpikuultava pinta */
+.sky, .chartbox, .xmas, .days, .card {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid var(--edge); box-shadow: var(--shadow);
+}
+.sky { position: sticky; top: 0; z-index: 10; border-width: 0 0 1px; border-radius: 0 0 24px 24px; padding: calc(8px + env(safe-area-inset-top)) 0 8px; }
 .sky .wrap { padding: 0 12px; }
 .top { display: flex; gap: 6px; justify-content: space-between; align-items: center; }
 #placeBtn { display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 1.05rem; font-weight: 600; min-width: 0; }
@@ -66,13 +98,13 @@ a { color: var(--accent); }
 #picker { margin-top: 10px; }
 #picker label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 4px; }
 #picker .row { display: flex; gap: 8px; }
-#placeInput { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+#placeInput { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--edge); background: var(--glass-strong); color: var(--ink); }
 #placeError { margin: 8px 0 0; font-weight: 600; }
 #awayBar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
 #nowTemp { flex: none; display: flex; align-items: center; gap: 4px; margin-left: auto; }
-#nowTemp .temp { font-size: 2.1rem; line-height: 1; font-weight: 300; }
-#nowTemp .icon { width: 36px; height: 36px; }
+#nowTemp .temp { font-size: 2.3rem; line-height: 1; font-weight: 200; letter-spacing: -.02em; }
+#nowTemp .icon { width: 38px; height: 38px; filter: drop-shadow(0 3px 6px rgba(40,70,130,.35)); }
 #nowTemp .wind { display: flex; flex-direction: column; margin-left: 2px; line-height: 1.2; white-space: nowrap; }
 #nowTemp .speed { display: flex; align-items: center; gap: 3px; font-size: .95rem; font-weight: 600; }
 #nowTemp .from { font-size: .72rem; color: var(--muted); }
@@ -81,11 +113,10 @@ a { color: var(--accent); }
 #refresh.busy svg { animation: spin 1s linear infinite; }
 @media (max-width: 379px) {
   .sky .wrap { padding: 0 8px; }
-  .top { gap: 6px; }
   #placeBtn { font-size: .95rem; gap: 4px; padding: 0 8px; }
   #placeBtn .chev { display: none; }
   #nowTemp { gap: 2px; }
-  #nowTemp .temp { font-size: 1.8rem; }
+  #nowTemp .temp { font-size: 1.9rem; }
   #nowTemp .icon { width: 30px; height: 30px; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -93,54 +124,57 @@ a { color: var(--accent); }
 #now p { margin: 0; }
 .desc { margin-top: 4px; font-size: .95rem; font-weight: 600; }
 
-#notice { margin: 0; padding: 12px 16px; background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
+#notice { margin: 8px 10px 0; padding: 12px 16px; border-radius: 16px; background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
 
-section.block { padding: 16px 16px 4px; }
+section.block { padding: 18px 12px 4px; }
 
 .arrow { width: 12px; height: 12px; flex: none; fill: currentColor; }
 
-.chartblock { padding: 6px 8px 4px !important; }
-.chartblock .readout { padding: 0 8px; }
-.readout { margin: 0 0 4px; min-height: 2.7em; font-size: .8rem; line-height: 1.35; color: var(--muted); }
-.chartbox { display: flex; position: relative; background: var(--surface); border-radius: 12px; overflow: hidden; }
-.scroller { overflow-x: auto; flex: 1; min-width: 0; cursor: grab; }
+.chartblock { padding: 8px 8px 4px !important; }
+.chartblock { position: relative; }
+.readout { position: absolute; top: 14px; left: 16px; right: 16px; z-index: 5; margin: 0; padding: 8px 12px; border-radius: 16px; font-size: .85rem; line-height: 1.4; background: var(--glass-strong); border: 1px solid var(--edge); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); cursor: pointer; }
+.chartbox { display: flex; position: relative; border-radius: 24px; overflow: hidden; -webkit-user-select: none; user-select: none; }
+.scroller { overflow-x: auto; flex: 1; min-width: 0; cursor: grab; scrollbar-width: thin; }
 .scroller.dragging { cursor: grabbing; }
-.chartbox { -webkit-user-select: none; user-select: none; }
+/* avaus: kuvaaja piirtyy vasemmalta oikealle */
+.scroller.reveal svg { animation: reveal 1.3s cubic-bezier(.25,.7,.3,1) backwards; }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 calc(100% - 420px) 0 0); } }
+@media (prefers-reduced-motion: reduce) { .scroller.reveal svg { animation: none; } }
 .chartbox svg { display: block; }
 .chartbox text { fill: var(--muted); font-size: 12px; }
 .chartbox text.day { fill: var(--ink); font-size: 14px; font-weight: 600; }
 .chartbox text.hour { fill: var(--muted); font-weight: 600; }
-.chartbox text.temp { fill: var(--ink); font-size: 15px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.chartbox text.temp { fill: var(--ink); font-size: 17px; font-weight: 600; paint-order: stroke; stroke: var(--halo); stroke-width: 3px; stroke-opacity: .8; }
 .chartbox text.pop { font-size: 11px; }
 .chartbox text.speed { fill: var(--ink); font-size: 13px; font-weight: 600; }
-.chartbox text.rel { fill: var(--ink); font-size: 11px; }
-.chartbox text.pamt { fill: var(--ink); font-size: 19px; font-weight: 700; }
-.chartbox text.pamt.small { font-size: 13px; }
-.chartbox text.psub { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.chartbox text.rel { font-size: 11px; }
+.chartbox text.pamt { fill: var(--ink); font-size: 16px; font-weight: 700; }
+.chartbox text.pamt.small { font-size: 12px; }
+.chartbox text.psub { fill: var(--muted); font-size: 10.500px; font-weight: 600; }
 .chartbox tspan.tot { fill: var(--muted); font-size: 12px; font-weight: 600; }
 .lg { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; font-weight: 500; }
-.days .type { font-size: .75rem; color: var(--muted); }
-.ptitle { position: absolute; left: 40px; font-size: .85rem; font-weight: 600; pointer-events: none; background: var(--surface); padding: 0 4px; display: flex; align-items: center; gap: 6px; }
+.ptitle { position: absolute; left: 42px; font-size: .82rem; font-weight: 600; pointer-events: none; display: flex; align-items: center; gap: 6px; text-shadow: 0 0 6px var(--halo), 0 0 3px var(--halo); }
 .key { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .dash { width: 14px; border-top: 2px dashed var(--c-wind); display: inline-block; margin-left: 4px; }
 
+.card { border-radius: 24px; padding: 16px; }
 .snow { display: flex; gap: 16px; }
 .stake { flex: none; width: 92px; height: 190px; }
 .stake text { fill: var(--muted); font-size: 11px; }
-.depth { font-size: 2.8rem; line-height: 1.05; font-weight: 600; }
+.depth { font-size: 3rem; line-height: 1.05; font-weight: 300; }
 .sub { margin: 4px 0; color: var(--muted); font-size: .9rem; }
-.xmas { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 12px; background: var(--surface); border-radius: 12px; }
-.xmas svg { flex: none; }
+.xmas { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 14px; border-radius: 24px; }
+.xmas svg { flex: none; filter: drop-shadow(0 4px 8px rgba(20,50,80,.3)); }
 .xmas strong { display: block; line-height: 1.3; }
 .xmas p { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
-.estimate { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.estimate { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .estimate h3 { margin: 0 0 6px; font-size: 1rem; }
 .estimate dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; }
 .estimate dd { margin: 0; font-weight: 600; text-align: right; }
 
-.days { background: var(--surface); border-radius: 12px; }
+.days { border-radius: 24px; overflow: hidden; }
 .days details + details { border-top: 1px solid var(--line); }
-.days summary { display: grid; grid-template-columns: 1fr 34px 5.6em 14px; gap: 10px; align-items: center; min-height: 62px; padding: 8px 12px; cursor: pointer; list-style: none; }
+.days summary { display: grid; grid-template-columns: 1fr 34px 5.6em 14px; gap: 10px; align-items: center; min-height: 62px; padding: 8px 14px; cursor: pointer; list-style: none; }
 .days summary::-webkit-details-marker { display: none; }
 .days summary .icon { width: 34px; height: 34px; }
 .days .name { font-weight: 600; }
@@ -153,18 +187,20 @@ details[open] .chev { transform: rotate(180deg); }
 .days table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .days th { font-weight: 400; color: var(--muted); font-size: .8rem; text-align: right; padding: 4px 6px; }
 .days td { text-align: right; padding: 3px 6px; border-top: 1px solid var(--line); white-space: nowrap; }
-.days th:first-child, .days td:first-child { text-align: left; padding-left: 12px; }
-.days th:last-child, .days td:last-child { padding-right: 12px; }
+.days th:first-child, .days td:first-child { text-align: left; padding-left: 14px; }
+.days th:last-child, .days td:last-child { padding-right: 14px; }
 .days td .icon { width: 26px; height: 26px; vertical-align: middle; }
 .days td .arrow { margin-right: 3px; }
+.days .type { font-size: .75rem; color: var(--muted); }
 
 .empty { margin: 0; color: var(--muted); }
-footer { padding: 26px 16px calc(28px + env(safe-area-inset-bottom)); font-size: .85rem; color: var(--muted); }
+footer { padding: 26px 20px calc(28px + env(safe-area-inset-bottom)); font-size: .85rem; color: var(--muted); }
 footer p { margin: 0 0 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
+<div id="fx" aria-hidden="true"></div>
 <header class="sky" id="sky">
   <div class="wrap">
     <div class="top">
@@ -199,7 +235,7 @@ footer p { margin: 0 0 8px; }
 <main class="wrap">
   <section class="block chartblock" aria-labelledby="hchart">
     <h2 id="hchart" class="sr">Koko ennuste</h2>
-    <p class="readout" id="readout" aria-live="polite"></p>
+    <p class="readout" id="readout" aria-live="polite" hidden></p>
     <div id="chart"></div>
   </section>
   <section class="block" aria-labelledby="hsnow"><h2 id="hsnow">Lumitilanne</h2><div id="snow"></div></section>
@@ -207,8 +243,7 @@ footer p { margin: 0 0 8px; }
 </main>
 <footer class="wrap">
   <p>Säätiedot: <a href="https://www.ilmatieteenlaitos.fi/avoin-data" rel="noreferrer">Ilmatieteen laitos, avoin data</a>, lisenssi <a href="https://creativecommons.org/licenses/by/4.0/deed.fi" rel="noreferrer">CC BY 4.0</a>.</p>
-  <p>Tietoja on muokattu: ajat näytetään Suomen aikaa, luvut on pyöristetty, ja päiväkohtaiset yhteenvedot, uuden lumen ja joulun lumitilanteen arviot sekä osa sateen olomuodoista on päätelty tällä sivulla.</p>
-  <p>Ei mainoksia, seurantaa eikä evästeitä.</p>
+  <p>Tietoja on muokattu: ajat Suomen aikaa, luvut pyöristetty, yhteenvedot ja arviot laskettu tällä sivulla.</p>
 </footer>
 
 <script>
@@ -268,7 +303,8 @@ function arrow(deg) {
 }
 
 /* ---------- aurinko: päivä- vai yökuvake ---------- */
-function sunUp(t, lat, lon) {
+function sunUp(t, lat, lon) { return sunAltitude(t, lat, lon) > -0.833; }
+function sunAltitude(t, lat, lon) {
   var r = Math.PI / 180;
   var d = t / DAY + 2440587.5 - 2451545;
   var g = (357.529 + 0.98560028 * d) * r;
@@ -278,7 +314,7 @@ function sunUp(t, lat, lon) {
   var ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
   var H = ((18.697374558 + 24.06570982441908 * d) * 15 + lon) * r - ra;
   var alt = Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(H));
-  return alt > -0.833 * r;
+  return alt / r;
 }
 
 /* ---------- omat sääkuvakkeet ---------- */
@@ -519,6 +555,20 @@ function nearest(hours) {
   return best;
 }
 
+/* Sataa juuri nyt -> hiutaleet tai pisarat. Muulloin tausta on tyyni. */
+var fxKind = '';
+function weatherFx(h) {
+  var kind = h && h.rain >= 0.05 ? precipType(h) : '';
+  if (kind === fxKind) return;
+  fxKind = kind;
+  var out = '';
+  for (var i = 0; kind && i < 28; i++) {
+    out += '<i style="left:' + ((i * 37.7) % 100).toFixed(1) + '%;animation-duration:' + (kind === 'water' ? 1.1 + (i % 5) * 0.15 : 7 + (i % 7)) + 's;animation-delay:-' + ((i * 1.37) % 9).toFixed(2) + 's"></i>';
+  }
+  $('fx').className = kind;
+  $('fx').innerHTML = out;
+}
+
 function renderHeader() {
   var home = key(state.place) === key(store.home);
   $('placeName').textContent = state.place.name;
@@ -544,8 +594,9 @@ function renderNotice(c, hours) {
 }
 
 function renderNow(c, hours) {
-  var sky = $('sky');
-  sky.classList.toggle('night', !sunUp(Date.now(), state.place.lat, state.place.lon));
+  var alt = sunAltitude(Date.now(), state.place.lat, state.place.lon);
+  document.documentElement.setAttribute('data-sky', alt > 6 ? 'day' : alt > -8 ? 'twilight' : 'night');
+  weatherFx(hours.length ? nearest(hours) : null);
   if (!hours.length) {
     $('nowTemp').innerHTML = '';
     $('now').innerHTML = '<p class="desc">' + (state.loading ? 'Haetaan ennustetta…' : 'Ennustetta ei ole näytettävänä') + '</p>';
@@ -594,12 +645,12 @@ window.addEventListener('pointerup', function () {
 
 /* Kuvaaja täyttää ylätunnisteen alle jäävän näytön. Lämpötila saa suurimman osan. */
 function geometry() {
-  var H = Math.max(550, Math.min(720, window.innerHeight - $('sky').offsetHeight - 56));
-  var flex = H - 294;
-  var tH = Math.round(flex * 0.41), rH = Math.round(flex * 0.39), wH = flex - tH - rH;
+  var H = Math.max(550, Math.min(760, window.innerHeight - $('sky').offsetHeight - 18));
+  var flex = H - 302;
+  var tH = Math.round(flex * 0.46), rH = Math.round(flex * 0.30), wH = flex - tH - rH;
   var g = { H: H, iconY: 40, tTitle: 76 };
   g.tTop = g.tTitle + 30; g.tBot = g.tTop + tH;
-  g.rTitle = g.tBot + 12; g.rHead = g.rTitle + 24; g.rTop = g.rTitle + 68; g.rBot = g.rTop + rH;
+  g.rTitle = g.tBot + 12; g.rHead = g.rTitle + 24; g.rTop = g.rTitle + 66; g.rBot = g.rTop + rH;
   g.popY = g.rBot + 16;
   g.wTitle = g.popY + 12; g.wTop = g.wTitle + 26; g.wBot = g.wTop + wH;
   g.relY = g.wBot + 40;
@@ -609,12 +660,12 @@ function geometry() {
 /* Sademäärät yhtenäisinä massoina: väri ja kuvio kertovat olomuodon, otsikko nimen ja kertymän. */
 var TYPE_NAME = { water: 'Vettä', sleet: 'Räntää', snow: 'Lunta', ice: 'Jäätävää' };
 var RAIN_STEPS = [0.6, 1, 2, 3, 4, 6, 8, 10, 15, 20, 30, 50];
-var PATTERNS =
-  '<pattern id="p-water" width="11" height="14" patternUnits="userSpaceOnUse"><rect width="11" height="14" style="fill:var(--p-water)"/><path d="M7 2 5 8" style="stroke:#fff;stroke-width:1.800;stroke-linecap:round;opacity:.6"/></pattern>' +
-  '<pattern id="p-snow" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" style="fill:var(--p-snowfill)"/><path d="M5 1.500v7M2 3.200l6 3.600M2 6.800l6-3.600M13 10v5M11 11.200l4 2.600M11 13.800l4-2.600" style="stroke:var(--p-snow);stroke-width:1.200;stroke-linecap:round;fill:none"/></pattern>' +
-  /* räntä = vettä ja lunta sekaisin: vinoraidat molempien väreistä */
-  '<pattern id="p-sleet" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" style="fill:var(--p-water)"/><rect width="4.500" height="10" style="fill:var(--p-snowfill)"/></pattern>' +
-  '<pattern id="p-ice" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" style="fill:var(--p-ice)"/><path d="M0 10 10 0M-2 2 2-2M8 12l4-4" style="stroke:#fff;stroke-width:2;opacity:.6"/></pattern>';
+function rainGradient(id, top, bottom, a, b) {
+  return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(' + top + ');stop-opacity:' + a + '"/><stop offset="1" style="stop-color:var(' + bottom + ');stop-opacity:' + b + '"/></linearGradient>';
+}
+/* räntä = vettä ja lunta: liukuu lumen väristä veden väriin */
+var RAIN_GRADIENTS = rainGradient('p-water', '--p-water', '--p-water', .82, .28) + rainGradient('p-snow', '--p-snowfill', '--p-snowfill', 1, .55) +
+  rainGradient('p-sleet', '--p-snowfill', '--p-water', 1, .6) + rainGradient('p-ice', '--p-ice', '--p-ice', .85, .35);
 
 /* Yhtäjaksoinen samanlainen sade; yhden kuivan tunnin tauko ei katkaise jaksoa. */
 function rainRuns(hours) {
@@ -633,23 +684,18 @@ function rainRuns(hours) {
 }
 
 function rainLayer(hours, g, yR) {
-  var tint = '', mass = '', heads = '', base = yR(0);
+  var mass = '', heads = '', base = yR(0);
   rainRuns(hours).forEach(function (run) {
     var x0 = run.from * PX, x1 = run.to * PX, w = x1 - x0;
-    var color = run.type === 'sleet' ? 'var(--p-water)' : 'var(--p-' + run.type + ')';
-    var path = 'M' + x0 + ' ' + base, sep = '';
+    var color = run.type === 'snow' ? 'var(--p-snow)' : run.type === 'ice' ? 'var(--p-ice)' : 'var(--p-water)';
     for (var i = run.from; i < run.to; i++) {
-      var top = (hours[i].rain > 0 ? Math.min(yR(hours[i].rain), base - 5) : base).toFixed(1);
-      path += 'V' + top + 'H' + (i + 1) * PX;
-      if (i > run.from) sep += 'M' + i * PX + ' ' + base + 'V' + top;
+      if (!(hours[i].rain > 0)) continue;
+      var top = Math.min(yR(hours[i].rain), base - 6);
+      mass += '<rect x="' + (i * PX + 1.5) + '" y="' + top.toFixed(1) + '" width="' + (PX - 3) + '" height="' + (base - top).toFixed(1) + '" rx="4" style="fill:url(#p-' + run.type + ');stroke:' + color + ';stroke-width:.800;stroke-opacity:.7"/>';
     }
-    path += 'V' + base + 'Z';
-    mass += '<path d="' + path + '" style="fill:url(#p-' + run.type + ');stroke:' + color + ';stroke-width:2;stroke-linejoin:round"/>' +
-      '<path d="' + sep + '" style="stroke:var(--surface);stroke-width:1;opacity:.35"/>';
-    /* aivan vähäinen sade: vain pylväs, ei otsikkoa */
+    /* aivan vähäinen sade: vain palkki, ei otsikkoa */
     if (run.sum < 0.2) return;
-    tint += '<rect x="' + x0 + '" y="' + g.rHead + '" width="' + w + '" height="' + (base - g.rHead) + '" style="fill:' + color + ';opacity:.11"/>';
-    heads += '<rect x="' + x0 + '" y="' + g.rHead + '" width="' + w + '" height="6" style="fill:' + (run.type === 'sleet' ? 'url(#p-sleet)' : color) + ';stroke:' + color + ';stroke-width:.500"/>';
+    heads += '<rect x="' + (x0 + 2) + '" y="' + (g.rHead + 34) + '" width="' + (w - 4) + '" height="3" rx="1.500" style="fill:url(#p-' + (run.type === 'sleet' ? 'sleet' : run.type) + ');stroke:' + color + ';stroke-width:.600"/>';
     /* tunnin sademäärä kertyy edeltävän tunnin aikana */
     var time = parts(hours[run.from].t - HOUR).h + '–' + parts(hours[run.to - 1].t).h;
     var snow = run.type === 'snow';
@@ -657,10 +703,10 @@ function rainLayer(hours, g, yR) {
     var short = snow ? (run.sum < 0.5 ? '<1 cm' : Math.round(run.sum) + ' cm') : amount;
     var word = TYPE_NAME[run.type].toLowerCase();
     heads += '<g class="ptype" data-x0="' + x0 + '" data-x1="' + x1 + '" data-amt="' + esc(short) + '" data-word="' + word + '" data-time="' + time + '">' +
-      '<text class="pamt" x="' + (x0 + w / 2) + '" y="' + (g.rHead + 25) + '" text-anchor="middle">' + esc(amount) + '</text>' +
-      '<text class="psub" x="' + (x0 + w / 2) + '" y="' + (g.rHead + 39) + '" text-anchor="middle">' + word + ' ' + time + '</text></g>';
+      '<text class="pamt" x="' + (x0 + w / 2) + '" y="' + (g.rHead + 15) + '" text-anchor="middle">' + esc(amount) + '</text>' +
+      '<text class="psub" x="' + (x0 + w / 2) + '" y="' + (g.rHead + 29) + '" text-anchor="middle">' + word + ' ' + time + '</text></g>';
   });
-  return { tint: tint, mass: mass, heads: heads };
+  return { mass: mass, heads: heads };
 }
 
 /* Lyhennä jakson otsikkoa, kunnes se mahtuu jakson leveydelle. */
@@ -677,15 +723,36 @@ function fitLabel(gr) {
 
 function legend(type) {
   var look = type === 'snow' ? 'background:var(--p-snowfill);border:1.5px solid var(--p-snow)' :
-    type === 'sleet' ? 'background:repeating-linear-gradient(45deg,var(--p-water) 0 2.500px,var(--p-snowfill) 2.500px 5px);border:1px solid var(--p-water)' :
+    type === 'sleet' ? 'background:linear-gradient(var(--p-snowfill) 20%,var(--p-water));border:1px solid var(--p-water)' :
     'background:var(--p-' + type + ')';
   return '<span class="lg"><i class="key" style="' + look + '"></i>' + TYPE_WORD[type] + '</span>';
 }
 
+function smooth(pts) {
+  var n = pts.length, d = [], m = [], i;
+  if (n < 2) return '';
+  for (i = 0; i < n - 1; i++) d[i] = (pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]);
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+    var a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+    if (s > 9) { var k = 3 / Math.sqrt(s); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; }
+  }
+  var path = 'M' + pts[0][0] + ' ' + pts[0][1].toFixed(1);
+  for (i = 0; i < n - 1; i++) {
+    var dx = (pts[i + 1][0] - pts[i][0]) / 3;
+    path += 'C' + (pts[i][0] + dx).toFixed(1) + ' ' + (pts[i][1] + m[i] * dx).toFixed(1) + ' ' +
+      (pts[i + 1][0] - dx).toFixed(1) + ' ' + (pts[i + 1][1] - m[i + 1] * dx).toFixed(1) + ' ' + pts[i + 1][0] + ' ' + pts[i + 1][1].toFixed(1);
+  }
+  return path;
+}
+
+var introStart = 0;
 function renderChart(hours) {
   var el = $('chart');
   chartHours = hours;
-  if (hours.length < 2) { el.innerHTML = '<p class="empty">Ei kuvaajaa.</p>'; $('readout').textContent = ''; return; }
+  if (hours.length < 2) { el.innerHTML = '<p class="empty">Ei kuvaajaa.</p>'; $('readout').hidden = true; return; }
   var old = el.querySelector('.scroller'), left = old ? old.scrollLeft : 0;
   var g = chartGeom = geometry();
   chartSize = { w: window.innerWidth, h: window.innerHeight };
@@ -722,21 +789,23 @@ function renderChart(hours) {
     }
   }
 
-  var marks = '', line = '', wline = '', gline = '';
+  var marks = '', tpts = [], wpts = [], gpts = [];
   hours.forEach(function (h, i) {
     var p = parts(h.t), X = x(i);
-    line += (line ? 'L' : 'M') + X + ' ' + yT(h.temp).toFixed(1);
-    if (h.wind !== null) wline += (wline ? 'L' : 'M') + X + ' ' + yW(h.wind).toFixed(1);
-    if (h.gust !== null) gline += (gline ? 'L' : 'M') + X + ' ' + yW(h.gust).toFixed(1);
+    tpts.push([X, yT(h.temp)]);
+    if (h.wind !== null) wpts.push([X, yW(h.wind)]);
+    if (h.gust !== null) gpts.push([X, yW(h.gust)]);
     if (p.h === 0 && i > 0) grid += '<path d="M' + i * PX + ' 2V' + g.wBot + '" style="stroke:var(--muted);opacity:.55"/>';
     if (p.h % 3 !== 0) return;
     if (p.h !== 0) grid += '<path d="M' + X + ' ' + g.tTitle + 'V' + g.wBot + '" style="stroke:var(--line);stroke-dasharray:2 5"/>';
     if (i === 0 || i === hours.length - 1) return;
     marks += '<text class="hour" x="' + X + '" y="34" text-anchor="middle">' + (p.h < 10 ? '0' : '') + p.h + '</text>';
     marks += hourIcon(h).replace('class="icon"', 'x="' + (X - 16) + '" y="' + g.iconY + '" width="32" height="32"');
-    marks += '<circle cx="' + X + '" cy="' + yT(h.temp).toFixed(1) + '" r="3.500" style="fill:var(' + (h.temp < 0 ? '--c-cold' : '--c-temp') + ');stroke:var(--surface);stroke-width:2"/>';
-    marks += '<text class="temp" x="' + X + '" y="' + (yT(h.temp) - 10).toFixed(1) + '" text-anchor="middle">' + num(h.temp) + '°</text>';
-    if (h.pop !== null && h.pop !== undefined) marks += '<text class="pop" x="' + X + '" y="' + g.popY + '" text-anchor="middle">' + num(h.pop) + '%</text>';
+    if (p.h % 6 === 0) {
+      marks += '<circle cx="' + X + '" cy="' + yT(h.temp).toFixed(1) + '" r="4" style="fill:var(--halo);stroke:var(' + (h.temp < 0 ? '--c-cold' : '--c-temp') + ');stroke-width:2.500"/>';
+      marks += '<text class="temp" x="' + X + '" y="' + (yT(h.temp) - 12).toFixed(1) + '" text-anchor="middle">' + num(h.temp) + '°</text>';
+    }
+    if (h.pop >= 10) marks += '<text class="pop" x="' + X + '" y="' + g.popY + '" text-anchor="middle">' + num(h.pop) + '%</text>';
     if (h.dir !== null) marks += '<path transform="translate(' + (X - 7) + ' ' + (g.wBot + 6) + ') scale(1.17) rotate(' + Math.round((h.dir + 180) % 360) + ' 6 6)" d="M6 0 10.500 11 6 8.500 1.500 11z" style="fill:var(--ink)"/>';
     if (h.wind !== null) marks += '<text class="speed" x="' + X + '" y="' + (g.wBot + 34) + '" text-anchor="middle">' + num(h.wind) + '</text>';
   });
@@ -763,9 +832,9 @@ function renderChart(hours) {
     var level = reliability(hours[start].t);
     if (i < hours.length && reliability(hours[i].t) === level) continue;
     var bx = start * PX, bw = (i - start) * PX;
-    band += '<rect x="' + bx + '" y="' + g.relY + '" width="' + (bw - 2) + '" height="16" rx="4" style="fill:var(--accent);opacity:' + [0.3, 0.17, 0.08][level] + '"/>';
+    band += '<rect x="' + bx + '" y="' + g.relY + '" width="' + (bw - 3) + '" height="3" rx="1.500" style="fill:var(--accent);opacity:' + [0.75, 0.42, 0.2][level] + '"/>';
     for (var lx = bx + 6; lx + 100 <= bx + bw; lx += 20 * PX) {
-      band += '<text class="rel" x="' + lx + '" y="' + (g.relY + 12) + '">' + LEVELS[level] + '</text>';
+      band += '<text class="rel" x="' + lx + '" y="' + (g.relY + 15) + '">' + LEVELS[level] + '</text>';
     }
     start = i;
   }
@@ -773,14 +842,22 @@ function renderChart(hours) {
   /* lämpötila: lämmin väri nollan yläpuolella, kylmä alapuolella */
   var zero = Math.max(g.tTop, Math.min(g.tBot, yT(0)));
   var cut = (zero - g.tTop) / (g.tBot - g.tTop);
-  var defs = '<defs>' + PATTERNS + '<linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="' + g.tTop + '" x2="0" y2="' + g.tBot + '">' +
-    '<stop offset="' + cut + '" style="stop-color:var(--c-temp)"/><stop offset="' + cut + '" style="stop-color:var(--c-cold)"/></linearGradient></defs>';
+  function stops(list) { return list.map(function (x) { return '<stop offset="' + x[0] + '" style="stop-color:var(' + x[1] + ');stop-opacity:' + x[2] + '"/>'; }).join(''); }
+  function grad(id, list, y1, y2) { return '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + y1 + '" x2="0" y2="' + y2 + '">' + stops(list) + '</linearGradient>'; }
+  var defs = '<defs>' + RAIN_GRADIENTS +
+    grad('tg', [[cut, '--c-temp', 1], [cut, '--c-cold', 1]], g.tTop, g.tBot) +
+    grad('ta', [[0, '--c-temp', .5], [cut, '--c-temp', .03], [cut, '--c-cold', .03], [1, '--c-cold', .5]], g.tTop, g.tBot) +
+    grad('wa', [[0, '--c-wind', .34], [1, '--c-wind', 0]], g.wTop, g.wBot) +
+    '</defs>';
+  var line = smooth(tpts), wline = smooth(wpts), gline = smooth(gpts);
+  function closed(path, pts, y) { return path + 'L' + pts[pts.length - 1][0] + ' ' + y + 'L' + pts[0][0] + ' ' + y + 'Z'; }
   var lines =
-    '<path d="' + line + 'L' + x(hours.length - 1) + ' ' + zero + 'L' + x(0) + ' ' + zero + 'Z" style="fill:url(#tg);opacity:.18"/>' +
-    '<path d="' + line + '" style="fill:none;stroke:url(#tg);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>' +
-    '<path d="' + wline + 'L' + x(hours.length - 1) + ' ' + g.wBot + 'L' + x(0) + ' ' + g.wBot + 'Z" style="fill:var(--c-wind);opacity:.14"/>' +
-    '<path d="' + gline + '" style="fill:none;stroke:var(--c-wind);stroke-width:1.500;stroke-dasharray:4 4"/>' +
-    '<path d="' + wline + '" style="fill:none;stroke:var(--c-wind);stroke-width:2.500;stroke-linejoin:round"/>';
+    '<path d="' + closed(line, tpts, zero) + '" style="fill:url(#ta)"/>' +
+    '<path d="' + line + '" style="fill:none;stroke:url(#tg);stroke-width:11;opacity:.2;stroke-linecap:round"/>' +
+    '<path d="' + line + '" style="fill:none;stroke:url(#tg);stroke-width:3.500;stroke-linecap:round"/>' +
+    (wpts.length > 1 ? '<path d="' + closed(wline, wpts, g.wBot) + '" style="fill:url(#wa)"/>' : '') +
+    '<path d="' + gline + '" style="fill:none;stroke:var(--c-wind);stroke-width:1.500;stroke-dasharray:2 5;stroke-linecap:round;opacity:.75"/>' +
+    '<path d="' + wline + '" style="fill:none;stroke:var(--c-wind);stroke-width:2.500;stroke-linecap:round"/>';
 
   function title(y, color, text) {
     return '<span class="ptitle" style="top:' + y + 'px"><i class="key" style="background:var(' + color + ')"></i>' + text + '</span>';
@@ -789,7 +866,7 @@ function renderChart(hours) {
     '<div class="chartbox">' +
     '<svg width="' + AXIS + '" height="' + H + '" aria-hidden="true">' + axis + '</svg>' +
     '<div class="scroller" tabindex="0" aria-label="Kuvaaja, vieritä sivulle"><svg id="plot" width="' + W + '" height="' + H + '" role="img" aria-label="Sää, lämpötila, sade ja tuuli tunneittain. Samat luvut ovat Lähipäivät-kohdassa.">' +
-    defs + night + rain.tint + grid + lines + rain.mass + rain.heads + marks + band +
+    defs + night + grid + lines + rain.mass + rain.heads + marks + band +
     '<path id="cross" style="stroke:var(--ink);stroke-width:1.500" d=""/><circle id="dot" r="6" style="fill:none;stroke:var(--ink);stroke-width:2" cx="-20" cy="-20"/></svg></div>' +
     title(g.tTitle, '--c-temp', 'Lämpötila °C') +
     '<span class="ptitle" style="top:' + g.rTitle + 'px">Sade' + legend('water') + legend('sleet') + legend('snow') +
@@ -799,6 +876,13 @@ function renderChart(hours) {
 
   var sc = el.querySelector('.scroller'), plot = $('plot');
   sc.scrollLeft = left;
+  if (!introStart) introStart = Date.now();
+  if (Date.now() - introStart < 1300 && !left) {
+    sc.classList.add('reveal');
+    plot.style.animationDelay = (introStart - Date.now()) + 'ms';
+    /* varmistus: rajaus pois myös, jos selain ei ehtinyt pyörittää animaatiota */
+    setTimeout(function () { sc.classList.remove('reveal'); }, 1400);
+  }
   Array.prototype.forEach.call(plot.querySelectorAll('g.ptype'), fitLabel);
   function stick() {
     Array.prototype.forEach.call(plot.querySelectorAll('text.day'), function (t) {
@@ -834,6 +918,8 @@ function renderChart(hours) {
     select(chartHours[Math.max(0, Math.min(chartHours.length - 1, i))].t);
   }
   plot.addEventListener('click', pick);
+  plot.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') select(null); });
+  sc.addEventListener('scroll', function () { if (selected !== null) select(null); }, { passive: true });
   plot.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse' && !drag) pick(ev); });
   select(selected);
 }
@@ -845,8 +931,7 @@ function select(t) {
   if (i < 0) {
     selected = null;
     if (cross) { cross.setAttribute('d', ''); dot.setAttribute('cx', -20); }
-    var end = chartHours[chartHours.length - 1].t;
-    $('readout').textContent = 'Vedä sivulle, ennuste ulottuu ' + shortDate(end) + ' asti. Napauta kohtaa, niin näet luvut.';
+    $('readout').hidden = true;
     return;
   }
   selected = t;
@@ -855,6 +940,7 @@ function select(t) {
     cross.setAttribute('d', 'M' + X + ' 38V' + chartGeom.wBot);
     dot.setAttribute('cx', X); dot.setAttribute('cy', chartGeom.yT(h.temp));
   }
+  $('readout').hidden = false;
   $('readout').textContent = shortDate(h.t) + ' klo ' + parts(h.t).h + ': ' + num(h.temp) + ' °C, ' + (h.rain >= 0.05 ? TYPE_WORD[precipType(h)] + ' ' + hourAmount(h) : 'ei sadetta') +
     (h.pop === null || h.pop === undefined ? '' : ' (' + num(h.pop) + ' %)') +
     ', tuuli ' + num(h.wind) + ' m/s ' + compass(h.dir) + ', puuskat ' + num(h.gust) + '. Ennuste ' + LEVELS[reliability(h.t)] + '.';
@@ -945,10 +1031,10 @@ function renderSnow(c, hours) {
     '<div class="estimate"><h3>Uutta lunta ennusteen mukaan (karkea arvio)</h3><dl>' +
     '<dt>Seuraavat 24 tuntia</dt><dd>' + estimateText(newSnow(hours, DAY)) + '</dd>' +
     '<dt>Seuraavat 3 vuorokautta</dt><dd>' + estimateText(newSnow(hours, 3 * DAY)) + '</dd></dl>' +
-    '<p class="sub">Laskettu sademäärästä. Todelliseen kertymään vaikuttavat lämpötila, tuuli ja lumen painuminen.</p></div>' : '';
+    '</div>' : '';
   if (!s || !s.station) {
     var why = s ? 'Lähistön asemilta ei ole tuoretta lumensyvyyshavaintoa.' : state.loading ? 'Haetaan lumensyvyyttä…' : 'Lumensyvyyttä ei saatu haettua. Paina Päivitä, kun yhteys toimii.';
-    el.innerHTML = '<p class="empty">' + why + '</p>' + estimate;
+    el.innerHTML = '<div class="card"><p class="empty">' + why + '</p>' + estimate + '</div>';
     return;
   }
   var vals = s.values, last = vals[vals.length - 1], prev = vals[vals.length - 2];
@@ -959,13 +1045,13 @@ function renderSnow(c, hours) {
   }
   el.innerHTML =
     christmas(s, hours) +
-    '<div class="snow">' + stake(last.cm) + '<div>' +
+    '<div class="card"><div class="snow">' + stake(last.cm) + '<div>' +
     '<div class="depth">' + depthText(last.cm) + '</div>' +
-    '<p class="sub">' + esc(s.station) + ', noin ' + Math.round(s.km) + '&nbsp;km päässä. Mitattu ' + shortDate(Date.parse(last.date + 'T12:00:00Z')) + '</p>' +
+    '<p class="sub">' + esc(s.station) + ' ' + Math.round(s.km) + '&nbsp;km, ' + shortDate(Date.parse(last.date + 'T12:00:00Z')) + '</p>' +
     '<p class="sub">' + change + '</p>' +
     (state.snowError ? '<p class="sub">Päivitys ei onnistunut. Tieto on haettu ' + stamp(s.fetched) + '.</p>' : '') +
     '</div></div>' +
-    estimate;
+    estimate + '</div>';
 }
 
 /* ---------- lähipäivät ---------- */
@@ -1071,6 +1157,7 @@ window.addEventListener('resize', function () {
   /* puhelimen työkalurivin pienet muutokset eivät piirrä uudelleen */
   if (chartSize && (window.innerWidth !== chartSize.w || Math.abs(window.innerHeight - chartSize.h) > 110)) renderChart(upcoming(cached()));
 });
+$('readout').addEventListener('click', function () { select(null); });
 window.addEventListener('online', refresh);
 window.addEventListener('offline', render);
 

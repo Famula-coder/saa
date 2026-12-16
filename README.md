@@ -16,7 +16,9 @@ Kuvaajan alareunan varmuuspalkki on yleissääntö ennusteen iän mukaan: alle 3
 
 Olomuoto: noin 3 vuorokautta ennusteen `PrecipitationForm`-arvosta (0 tihku, 1 vesi, 2 räntä, 3 lumi; vastaavuus tarkistettu vertaamalla samojen tuntien sääsymboleihin), sen jälkeen `WeatherSymbol3`-symbolista tai lämpötilasta. Jäätävä sade tunnistetaan `SmartSymbol`-arvoista 14 ja 17.
 
-Tumma tila seuraa puhelimen asetusta.
+Ulkoasu on lasimainen: taustan taivas vaihtuu päivän, hämärän ja yön mukaan, ja kun sataa juuri nyt, näkymän yli putoaa hiutaleita tai pisaroita (ei, jos puhelimessa on vähennetty liike). Käyrät on pehmennetty niin, etteivät ne ylitä ennusteen arvoja. Tumma tila seuraa puhelimen asetusta.
+
+Napauta kuvaajaa, niin näet sen tunnin luvut. Vierittäminen tai lukujen napauttaminen sulkee ne.
 
 ## Paikkakunta
 
