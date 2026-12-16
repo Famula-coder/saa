@@ -10,8 +10,8 @@ Järjestyksessä ylhäältä alas:
 - sivulle vieritettävä kuvaaja: sääkuvakkeet, lämpötila, sade suurina värillisinä ja kuvioituina alueina (vettä, räntää, lunta, jäätävää) jaksoittain kertymineen ja kellonaikoineen (lumi senttimetreinä), päivän kertymä päivän nimen vieressä ja sateen todennäköisyys, tuuli ja puuskat (koko ennuste, noin 10 vuorokautta)
 - joulukuussa 24.12. asti väliaikainen arvio: valkoinen vai musta joulu
 - lumensyvyys lähimmältä havaintoasemalta ja karkea arvio uudesta lumesta
+- liikkuva sadekartta: ensin tutkahavainnot noin kahdelta tunnilta, sitten ennuste 24 tunniksi
 - lähipäivät, joista jokaisen saa avattua tunneittain
-- viimeisimpänä liikkuva sadekartta: ensin tutkahavainnot noin kahdelta tunnilta, sitten ennuste 24 tunniksi
 
 Kuvaajan alareunan varmuuspalkki on yleissääntö ennusteen iän mukaan: alle 3 vuorokautta melko luotettava, 3–7 suuntaa antava, yli 7 epävarma. Se ei ole tälle ennusteelle laskettu luku. Lähde: [Ylen meteorologin arvio](https://yle.fi/a/74-20150010). Sateen todennäköisyys tulee Ilmatieteen laitoksen ennusteesta.
 
