@@ -7,7 +7,7 @@ Oma mainokseton sääsivu puhelimelle. Kotipaikkakunta on oletuksena Joutseno. Y
 Järjestyksessä ylhäältä alas:
 
 - sää nyt: lämpötila, sääkuvake sekä tuulen nopeus ja suunta (ennusteen lähin tunti)
-- sivulle vieritettävä kuvaaja: sääkuvakkeet, lämpötila, sade ja sen todennäköisyys sekä olomuoto (vettä, räntää, lunta, jäätävää), tuuli ja puuskat (koko ennuste, noin 10 vuorokautta)
+- sivulle vieritettävä kuvaaja: sääkuvakkeet, lämpötila, sade suurina värillisinä ja kuvioituina alueina (vettä, räntää, lunta, jäätävää) jaksoittain kertymineen ja kellonaikoineen (lumi senttimetreinä), päivän kertymä päivän nimen vieressä ja sateen todennäköisyys, tuuli ja puuskat (koko ennuste, noin 10 vuorokautta)
 - joulukuussa 24.12. asti väliaikainen arvio: valkoinen vai musta joulu
 - lumensyvyys lähimmältä havaintoasemalta ja karkea arvio uudesta lumesta
 - lähipäivät, joista jokaisen saa avattua tunneittain
@@ -47,7 +47,7 @@ Tietoja on muokattu: ajat näytetään Suomen aikaa, luvut on pyöristetty, ja p
 
 Sääsymbolien (`WeatherSymbol3`) selitykset: [latauspalvelun pikaohje](https://www.ilmatieteenlaitos.fi/latauspalvelun-pikaohje).
 
-**Uuden lumen arvio on karkea:** 1 mm lumisadetta ≈ 1 cm lunta, räntä ≈ 0,3 cm millimetriä kohti, vesisade ei kerrytä lunta.
+**Lumen senttimetrit ovat karkea arvio:** 1 mm lumisadetta ≈ 1 cm lunta, räntä ≈ 0,3 cm millimetriä kohti, vesisade ei kerrytä lunta.
 
 **Jouluarvio on karkea.** Valkoiseksi lasketaan tässä vähintään 1 cm lunta jouluaattoaamuna. Arvio lähtee viimeisimmästä lumensyvyydestä ja lisää siihen ennusteen lumisateen sekä vähentää sulamisen (lämpöasteet ja vesisade). Vaihteluväli tulee kolmesta eri sulamisnopeudesta. Arvio näkyy, kun ennuste ulottuu aattoon.
 
