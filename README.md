@@ -11,6 +11,7 @@ Järjestyksessä ylhäältä alas:
 - joulukuussa 24.12. asti väliaikainen arvio: valkoinen vai musta joulu
 - lumensyvyys lähimmältä havaintoasemalta ja karkea arvio uudesta lumesta
 - lähipäivät, joista jokaisen saa avattua tunneittain
+- viimeisimpänä sadetutka: liikkuva kartta viimeisen noin kahden tunnin sateista (havaintoa, ei ennustetta)
 
 Kuvaajan alareunan varmuuspalkki on yleissääntö ennusteen iän mukaan: alle 3 vuorokautta melko luotettava, 3–7 suuntaa antava, yli 7 epävarma. Se ei ole tälle ennusteelle laskettu luku. Lähde: [Ylen meteorologin arvio](https://yle.fi/a/74-20150010). Sateen todennäköisyys tulee Ilmatieteen laitoksen ennusteesta.
 
@@ -34,6 +35,8 @@ iPhonessa kotivalikosta avattu sivu tallentaa tietonsa erillään Safarista, jot
 
 ## Ilman verkkoa
 
+Tutkakarttaa ei tallenneta, joten se vaatii verkon. Karttakuvat (noin 0,8 Mt) haetaan vasta, kun vierität kartan kohdalle.
+
 Sivu näyttää viimeksi haetun ennusteen ja kertoo, milloin se haettiin. Tämä edellyttää, että sivu on avattu vähintään kerran verkossa.
 
 ## Tiedot ja lisenssi
@@ -46,6 +49,7 @@ Tietoja on muokattu: ajat näytetään Suomen aikaa, luvut on pyöristetty, ja p
 |---|---|
 | Ennuste | `fmi::forecast::edited::weather::scandinavia::point::simple` |
 | Lumensyvyys | `fmi::observations::weather::daily::timevaluepair` (antaa myös aseman nimen) |
+| Sadetutka ja pohjakartta | WMS-tasot `Radar:suomi_rr_eureffin` ja `Basemaps:naturalearthgray` (openwms.fmi.fi) |
 
 Sääsymbolien (`WeatherSymbol3`) selitykset: [latauspalvelun pikaohje](https://www.ilmatieteenlaitos.fi/latauspalvelun-pikaohje).
 
@@ -55,7 +59,7 @@ Sääsymbolien (`WeatherSymbol3`) selitykset: [latauspalvelun pikaohje](https://
 
 ## Tietosuoja
 
-Ei mainoksia, seurantaa, evästeitä eikä ulkoisia kirjastoja. Sivu hakee tietoja vain Ilmatieteen laitokselta, joka näkee pyynnön mukana valitun paikan ja puhelimen IP-osoitteen. Kotipaikka ja viimeisin ennuste tallennetaan vain omaan selaimeen. Julkaisupalvelu (esimerkiksi GitHub Pages) näkee sivun lataukset.
+Ei mainoksia, seurantaa, evästeitä eikä ulkoisia kirjastoja. Sivu hakee tietoja ja karttakuvia vain Ilmatieteen laitokselta, joka näkee pyynnön mukana valitun paikan ja puhelimen IP-osoitteen. Kotipaikka ja viimeisin ennuste tallennetaan vain omaan selaimeen. Julkaisupalvelu (esimerkiksi GitHub Pages) näkee sivun lataukset.
 
 ## Kokeilu omalla koneella
 
