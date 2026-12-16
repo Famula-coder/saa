@@ -124,6 +124,8 @@ a { color: var(--accent); }
 #now p { margin: 0; }
 .desc { margin-top: 4px; font-size: .95rem; font-weight: 600; }
 
+#update { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 620px; margin: 0 auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 20px; font-weight: 600; background: var(--glass-strong); border: 1px solid var(--edge); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+#update button { flex: none; background: var(--accent); border-color: transparent; color: var(--halo); font-weight: 700; }
 #notice { margin: 8px 10px 0; padding: 12px 16px; border-radius: 16px; background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
 
 section.block { padding: 18px 12px 4px; }
@@ -195,10 +197,10 @@ details[open] .chev { transform: rotate(180deg); }
 
 .radar { padding: 10px; }
 .radar .map { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #cfe0f2; }
-.radar .map img, .radar .map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.radar .map img, .radar .map svg, .radar .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .radar .base { filter: sepia(1) hue-rotate(170deg) saturate(1.1) brightness(1.55) contrast(.8); }
-.radar .frames img { opacity: 0; }
-.radar .frames img.on { opacity: .82; }
+.radar .frames > * { opacity: 0; }
+.radar .frames > .on { opacity: .82; }
 .radar svg text { font-size: 3.200px; font-weight: 600; text-anchor: middle; fill: #10233f; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: .9px; }
 .radar svg circle { fill: #10233f; }
 .radar svg circle.home { fill: #d9580f; stroke: #fff; stroke-width: .7px; }
@@ -206,7 +208,11 @@ details[open] .chev { transform: rotate(180deg); }
 .radar .when { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 12px; font-weight: 700; background: var(--glass-strong); border: 1px solid var(--edge); }
 .radar .player { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .radar .play { width: 48px; padding: 0; flex: none; }
-.radar input { flex: 1; min-width: 0; height: 32px; accent-color: var(--accent); }
+.radar .track { flex: 1; min-width: 0; }
+.radar input { width: 100%; height: 30px; display: block; margin: 0; accent-color: var(--accent); }
+.radar .parts { display: flex; gap: 2px; font-size: .7rem; color: var(--muted); text-align: center; }
+.radar .parts span { border-top: 3px solid var(--line); }
+.radar .parts span:first-child:not(:last-child) { border-top-color: var(--accent); }
 .radar .scale { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: .75rem; color: var(--muted); }
 .radar .scale i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg,#64dccc,#4eb47d,#409857,#e8e84a,#f0a020,#e02020); }
 @media (prefers-color-scheme: dark) {
@@ -254,6 +260,7 @@ footer p { margin: 0 0 8px; }
   </div>
 </header>
 <p id="notice" role="status" hidden></p>
+<div id="update" role="status" hidden><span>Uusi versio on saatavilla</span><button type="button" id="reload">Lataa uusin versio</button></div>
 <main class="wrap">
   <section class="block chartblock" aria-labelledby="hchart">
     <h2 id="hchart" class="sr">Koko ennuste</h2>
@@ -262,7 +269,7 @@ footer p { margin: 0 0 8px; }
   </section>
   <section class="block" aria-labelledby="hsnow"><h2 id="hsnow">Lumitilanne</h2><div id="snow"></div></section>
   <section class="block" aria-labelledby="hdays"><h2 id="hdays">Lähipäivät</h2><div id="days"></div></section>
-  <section class="block" aria-labelledby="hradar"><h2 id="hradar">Sadetutka</h2><div class="card radar" id="radar"></div></section>
+  <section class="block" aria-labelledby="hradar"><h2 id="hradar">Sade kartalla</h2><div class="card radar" id="radar"></div></section>
 </main>
 <footer class="wrap">
   <p>Säätiedot: <a href="https://www.ilmatieteenlaitos.fi/avoin-data" rel="noreferrer">Ilmatieteen laitos, avoin data</a>, lisenssi <a href="https://creativecommons.org/licenses/by/4.0/deed.fi" rel="noreferrer">CC BY 4.0</a>.</p>
@@ -1140,6 +1147,77 @@ function render() {
 /* Ilmatieteen laitoksen avoimet karttakuvat: pohjakartta ja sateen voimakkuus viime tunneilta. */
 var WMS = 'https://openwms.fmi.fi/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&crs=EPSG:3857&styles=&width=600&height=600';
 var RADAR_FRAMES = 12, RADAR_STEP = 10 * 60000, RADAR_HALF_KM = 220;
+var GRID = 14, MAP_HOURS = 24, MAP_PX = 156;
+/* mm/h -> väri, sama asteikko kuin tutkakuvissa */
+var RAIN_COLORS = [[0.05, 100, 220, 204], [0.3, 78, 180, 125], [0.8, 64, 152, 87], [1.5, 232, 232, 74], [3, 240, 160, 32], [6, 224, 32, 32]];
+
+function rainColor(v) {
+  var c = RAIN_COLORS, i = 0;
+  if (!(v >= c[0][0])) return [0, 0, 0, 0];
+  while (i < c.length - 1 && v >= c[i + 1][0]) i++;
+  var a = c[i], b = c[Math.min(i + 1, c.length - 1)];
+  var k = b[0] > a[0] ? Math.min(1, (v - a[0]) / (b[0] - a[0])) : 0;
+  return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k, Math.min(255, 110 + v * 500)];
+}
+
+/* Ennusteen arvot ruudukon pisteistä tasaisesti liukuvaksi kuvaksi (ruutu rivi kerrallaan pohjoisesta). */
+function rainCanvas(values) {
+  var cv = document.createElement('canvas');
+  cv.width = cv.height = MAP_PX;
+  var ctx = cv.getContext('2d'), img = ctx.createImageData(MAP_PX, MAP_PX);
+  for (var y = 0; y < MAP_PX; y++) {
+    var gy = y / (MAP_PX - 1) * (GRID - 1), y0 = Math.min(GRID - 2, Math.floor(gy)), fy = gy - y0;
+    for (var x = 0; x < MAP_PX; x++) {
+      var gx = x / (MAP_PX - 1) * (GRID - 1), x0 = Math.min(GRID - 2, Math.floor(gx)), fx = gx - x0;
+      var v = (values[y0 * GRID + x0] * (1 - fx) + values[y0 * GRID + x0 + 1] * fx) * (1 - fy) +
+        (values[(y0 + 1) * GRID + x0] * (1 - fx) + values[(y0 + 1) * GRID + x0 + 1] * fx) * fy;
+      var c = rainColor(v), o = (y * MAP_PX + x) * 4;
+      img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = c[3];
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return cv;
+}
+
+/* Avoimen ennusteen sademäärä koko kartan alueelle yhdellä haulla. */
+function fetchRainGrid(c, half) {
+  var R = 6378137, deg = 180 / Math.PI, points = [], index = {};
+  for (var row = 0; row < GRID; row++) {
+    for (var col = 0; col < GRID; col++) {
+      var mx = c[0] - half + 2 * half * col / (GRID - 1), my = c[1] + half - 2 * half * row / (GRID - 1);
+      var lat = ((2 * Math.atan(Math.exp(my / R)) - Math.PI / 2) * deg).toFixed(4), lon = (mx / R * deg).toFixed(4);
+      index[lat + ',' + lon] = row * GRID + col;
+      points.push('&latlon=' + lat + ',' + lon);
+    }
+  }
+  var start = floorHour(Date.now()) + HOUR;
+  var base = API + '?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::forecast::edited::weather::scandinavia::point::multipointcoverage' +
+    '&timestep=60&parameters=Precipitation1h&starttime=' + iso(start) + '&endtime=' + iso(start + (MAP_HOURS - 1) * HOUR);
+  var hours = {};
+  function part(list) {
+    return fetch(base + list.join(''), { credentials: 'omit', cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/xml');
+      var pos = first(doc, 'positions').split('\n'), val = first(doc, 'doubleOrNilReasonTupleList').split('\n');
+      for (var i = 0; i < pos.length; i++) {
+        var p = pos[i].trim().split(/\s+/);
+        var at = index[(+p[0]).toFixed(4) + ',' + (+p[1]).toFixed(4)];
+        if (at === undefined) continue;
+        var t = +p[2] * 1000;
+        (hours[t] || (hours[t] = new Array(GRID * GRID).fill(0)))[at] = value(val[i]) || 0;
+      }
+    });
+  }
+  /* rajapinta ottaa enintään 99 pistettä kerralla */
+  var parts_ = [];
+  for (var n = 0; n < points.length; n += 98) parts_.push(part(points.slice(n, n + 98)));
+  return Promise.all(parts_).then(function () {
+    return Object.keys(hours).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { return { t: t, values: hours[t] }; });
+  });
+}
+
 var TOWNS = [['Helsinki', 60.17, 24.94], ['Lahti', 60.98, 25.66], ['Kouvola', 60.87, 26.70], ['Kotka', 60.47, 26.95], ['Mikkeli', 61.69, 27.27],
   ['Jyväskylä', 62.24, 25.75], ['Kuopio', 62.89, 27.68], ['Savonlinna', 61.87, 28.88], ['Joensuu', 62.60, 29.76], ['Viipuri', 60.71, 28.75], ['Pietari', 59.94, 30.31]];
 var radar = { key: '', loaded: 0, visible: false, playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches, frames: [], at: -1, timer: null };
@@ -1165,7 +1243,7 @@ function radarBuild() {
   el.innerHTML = '<div class="map"><img class="base" alt="" src="' + WMS + '&format=image/jpeg&layers=Basemaps:naturalearthgray&bbox=' + bbox + '">' +
     '<div class="frames"></div><svg viewBox="0 0 100 100" role="img" aria-label="Sadetutkan kartta, keskellä ' + esc(place.name) + '">' + marks + '</svg>' +
     '<span class="when">Haetaan tutkakuvia…</span></div>' +
-    '<div class="player"><button type="button" class="play"></button><input type="range" min="0" max="0" value="0" aria-label="Tutkakuvan ajankohta"></div>' +
+    '<div class="player"><button type="button" class="play"></button><div class="track"><input type="range" min="0" max="0" value="0" aria-label="Kartan ajankohta"><div class="parts"></div></div></div>' +
     '<div class="scale"><span>heikkoa</span><i></i><span>rankkaa</span></div>';
   radar.key = key(place);
   radar.loaded = Date.now();
@@ -1176,12 +1254,26 @@ function radarBuild() {
   var box = el.querySelector('.frames'), pending = RADAR_FRAMES, mine = radar.loaded;
   function done() {
     if (mine !== radar.loaded) return;
+    var current = radar.frames[radar.at];
     radar.frames.sort(function (a, b) { return a.t - b.t; });
+    var past = radar.frames.filter(function (f) { return !f.forecast; }).length, ahead = radar.frames.length - past;
     el.querySelector('input').max = Math.max(0, radar.frames.length - 1);
-    if (radar.at < 0 || !pending) radarShow(radar.frames.length - 1);
-    if (!pending && !radar.frames.length) el.querySelector('.when').textContent = 'Tutkakuvia ei saatu haettua';
+    el.querySelector('.parts').innerHTML = (past ? '<span style="flex:' + past + '">tutka</span>' : '') + (ahead ? '<span style="flex:' + ahead + '">ennuste</span>' : '');
+    /* aloitetaan uusimmasta havainnosta */
+    if (!current || !radar.started) radarShow(Math.max(0, past - 1)); else radarShow(radar.frames.indexOf(current));
+    if (!pending && !waiting) { radar.started = true; if (!radar.frames.length) el.querySelector('.when').textContent = 'Karttakuvia ei saatu haettua'; }
     if (!pending) radarRun();
   }
+  var waiting = true;
+  radar.started = false;
+  fetchRainGrid(c, half).then(function (hours) {
+    if (mine !== radar.loaded) return;
+    hours.forEach(function (h) {
+      var cv = rainCanvas(h.values);
+      box.appendChild(cv);
+      radar.frames.push({ t: h.t, img: cv, forecast: true });
+    });
+  }).catch(function () { /* kartta näyttää silloin vain tutkan */ }).then(function () { waiting = false; done(); });
   for (var i = 0; i < RADAR_FRAMES; i++) (function (t) {
     var img = new Image();
     img.alt = '';
@@ -1201,7 +1293,8 @@ function radarShow(i) {
   radar.at = i;
   var el = $('radar');
   el.querySelector('input').value = i;
-  el.querySelector('.when').textContent = clock(radar.frames[i].t);
+  var f = radar.frames[i], t = f.t;
+  el.querySelector('.when').textContent = (f.forecast ? 'Ennuste ' : 'Tutka ') + (dayKey(t) === dayKey(Date.now()) ? '' : weekday(t) + ' ') + clock(t);
 }
 
 /* Animaatio pyörii vain, kun kartta on näkyvissä. Uusin kuva pysyy hetken. */
@@ -1212,10 +1305,12 @@ function radarRun() {
   button.textContent = radar.playing ? '❚❚' : '▶';
   button.setAttribute('aria-label', radar.playing ? 'Pysäytä' : 'Toista');
   if (!radar.playing || !radar.visible || document.hidden || radar.frames.length < 2) return;
+  var f = radar.frames[radar.at], next = radar.frames[radar.at + 1];
+  var wait = !next ? 1600 : f && !f.forecast && next.forecast ? 1200 : f && f.forecast ? 600 : 350;
   radar.timer = setTimeout(function () {
     radarShow((radar.at + 1) % radar.frames.length);
     radarRun();
-  }, radar.at === radar.frames.length - 1 ? 1600 : 450);
+  }, wait);
 }
 
 /* Kuvat haetaan vasta, kun kartta on lähellä näkymää (noin 0,8 Mt). */
@@ -1271,7 +1366,8 @@ $('placeForm').addEventListener('submit', function (ev) {
 
 $('setHome').addEventListener('click', function () { store.home = state.place; save(); render(); });
 $('goHome').addEventListener('click', function () { showPlace(store.home); });
-$('refresh').addEventListener('click', function () { refresh(); radarSync(true); });
+$('refresh').addEventListener('click', function () { refresh(); radarSync(true); checkVersion(true); });
+$('reload').addEventListener('click', function () { location.reload(); });
 window.addEventListener('resize', function () {
   /* puhelimen työkalurivin pienet muutokset eivät piirrä uudelleen */
   if (chartSize && (window.innerWidth !== chartSize.w || Math.abs(window.innerHeight - chartSize.h) > 110)) renderChart(upcoming(cached()));
@@ -1283,6 +1379,7 @@ window.addEventListener('offline', render);
 function stale() { var c = cached(); return !c || !c.fetched || Date.now() - c.fetched > 20 * 60000; }
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState !== 'visible') return;
+  checkVersion(false);
   radarSync(false);
   if (stale() && !state.loading) refresh(); else render();
 });
@@ -1293,7 +1390,29 @@ setInterval(function () {
 
 refresh();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { /* sivu toimii ilmankin */ });
+var registration = null;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+  .then(function (r) { registration = r; }).catch(function () { /* sivu toimii ilmankin */ });
+
+/* ---------- uusi versio ---------- */
+/* Verrataan palvelimella olevan sivun muutosaikaa avoinna olevaan. Ei versionumeroita ylläpidettäväksi. */
+var runningSince = Date.parse(document.lastModified);
+function checkVersion(reloadNow) {
+  if (registration) registration.update().catch(function () {});
+  fetch('index.html?tarkistus=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+    var newest = Date.parse(res.headers.get('Last-Modified'));
+    if (!res.ok || !(newest > runningSince + 1000)) return;
+    /* Päivitä-napista ladataan suoraan, kerran; muuten näytetään ilmoitus. */
+    var tried = null;
+    try { tried = sessionStorage.getItem('saa.reload'); } catch (e) {}
+    if (reloadNow && tried !== String(newest)) {
+      try { sessionStorage.setItem('saa.reload', String(newest)); } catch (e) {}
+      location.reload();
+    } else $('update').hidden = false;
+  }).catch(function () { /* ilman verkkoa ei tarkisteta */ });
+}
+setTimeout(function () { checkVersion(false); }, 3000);
+setInterval(function () { if (document.visibilityState === 'visible') checkVersion(false); }, 10 * 60000);
 })();
 </script>
 </body>

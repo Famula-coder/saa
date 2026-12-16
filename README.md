@@ -11,7 +11,7 @@ Järjestyksessä ylhäältä alas:
 - joulukuussa 24.12. asti väliaikainen arvio: valkoinen vai musta joulu
 - lumensyvyys lähimmältä havaintoasemalta ja karkea arvio uudesta lumesta
 - lähipäivät, joista jokaisen saa avattua tunneittain
-- viimeisimpänä sadetutka: liikkuva kartta viimeisen noin kahden tunnin sateista (havaintoa, ei ennustetta)
+- viimeisimpänä liikkuva sadekartta: ensin tutkahavainnot noin kahdelta tunnilta, sitten ennuste 24 tunniksi
 
 Kuvaajan alareunan varmuuspalkki on yleissääntö ennusteen iän mukaan: alle 3 vuorokautta melko luotettava, 3–7 suuntaa antava, yli 7 epävarma. Se ei ole tälle ennusteelle laskettu luku. Lähde: [Ylen meteorologin arvio](https://yle.fi/a/74-20150010). Sateen todennäköisyys tulee Ilmatieteen laitoksen ennusteesta.
 
@@ -33,6 +33,10 @@ Napauta paikkakunnan nimeä ja kirjoita toinen nimi. Jos haluat siitä kotipaika
 
 iPhonessa kotivalikosta avattu sivu tallentaa tietonsa erillään Safarista, joten jos vaihdat kotipaikkaa, tee se kotivalikon kuvakkeesta avatussa sivussa.
 
+## Päivitykset
+
+Kun sivusta julkaistaan uusi versio, avoin sovellus näyttää ilmoituksen **Lataa uusin versio**. Päivitä-nappi (↻) lataa uuden version itse. Tarkistus perustuu sivun muutosaikaan palvelimella, joten versionumeroita ei tarvitse ylläpitää.
+
 ## Ilman verkkoa
 
 Tutkakarttaa ei tallenneta, joten se vaatii verkon. Karttakuvat (noin 0,8 Mt) haetaan vasta, kun vierität kartan kohdalle.
@@ -49,6 +53,7 @@ Tietoja on muokattu: ajat näytetään Suomen aikaa, luvut on pyöristetty, ja p
 |---|---|
 | Ennuste | `fmi::forecast::edited::weather::scandinavia::point::simple` |
 | Lumensyvyys | `fmi::observations::weather::daily::timevaluepair` (antaa myös aseman nimen) |
+| Sade-ennuste kartalla | `fmi::forecast::edited::weather::scandinavia::point::multipointcoverage`, 14 × 14 pistettä (noin 34 km välein), väliarvot laskettu sivulla |
 | Sadetutka ja pohjakartta | WMS-tasot `Radar:suomi_rr_eureffin` ja `Basemaps:naturalearthgray` (openwms.fmi.fi) |
 
 Sääsymbolien (`WeatherSymbol3`) selitykset: [latauspalvelun pikaohje](https://www.ilmatieteenlaitos.fi/latauspalvelun-pikaohje).
@@ -75,4 +80,4 @@ Avaa sitten <http://localhost:8787>.
 - `sw.js` – pitää sivun avattavana ilman verkkoa
 - `manifest.webmanifest`, `icons/` – kotivalikon nimi ja kuvake
 
-Jos muutat `sw.js`:n tiedostolistaa, vaihda myös välimuistin nimi (`saa-v1`).
+Jos muutat `sw.js`:n tiedostolistaa, vaihda myös välimuistin nimi (`saa-v2`).
